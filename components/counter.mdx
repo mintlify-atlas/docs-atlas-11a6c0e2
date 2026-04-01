@@ -1,0 +1,86 @@
+---
+title: "Counter"
+description: "An interactive increment/decrement counter component defined inline in MDX using React."
+---
+
+The Counter component renders a compact, interactive counter with two buttons: one to decrease the count and one to increase it. The current count displays between the buttons. Because it is defined inline in MDX, you can drop it directly onto any page without importing anything from an external file.
+
+## Component source
+
+```jsx
+export const Counter = () => {
+  const [count, setCount] = useState(0)
+
+  const increment = () => setCount(count + 1)
+  const decrement = () => setCount(count - 1)
+
+  return (
+  <div className="flex items-center justify-center">
+      <div className="flex items-center rounded-xl overflow-hidden border border-zinc-950/20 dark:border-white/20">
+        <button
+          onClick={decrement}
+          className="flex items-center justify-center h-8 w-8 text-zinc-950/80 dark:text-white/80 border-r border-zinc-950/20 dark:border-white/20"
+          aria-label="Decrease"
+        >
+          -
+        </button>
+
+        <div className="flex text-sm items-center justify-center h-8 px-6 text-zinc-950/80 dark:text-white/80 font-medium min-w-[4rem] text-center">
+          {count}
+        </div>
+
+        <button
+          onClick={increment}
+          className="flex items-center justify-center h-8 w-8 text-zinc-950/80 dark:text-white/80 border-l border-zinc-950/20 dark:border-white/20"
+          aria-label="Increase"
+        >
+          +
+        </button>
+      </div>
+    </div>
+  )
+}
+```
+
+## Component behavior
+
+The Counter exposes three interactive elements:
+
+| Element | Description |
+|---------|-------------|
+| `-` button | Calls `decrement`, which subtracts 1 from the current count. |
+| Count display | Shows the current value of `count` between the two buttons. |
+| `+` button | Calls `increment`, which adds 1 to the current count. |
+
+Both buttons carry accessible `aria-label` attributes (`"Decrease"` and `"Increase"`) so screen readers can describe them correctly.
+
+## How it works
+
+The component manages its own state with React's `useState` hook:
+
+```jsx
+const [count, setCount] = useState(0)
+```
+
+`count` starts at `0`. When you click `-`, `decrement` calls `setCount(count - 1)`, which triggers a re-render with the updated value. When you click `+`, `increment` calls `setCount(count + 1)` to do the same in the opposite direction. Because the state lives inside the component, each instance of `<Counter />` you place on a page maintains its own independent count.
+
+## Styling
+
+The component uses Tailwind CSS utility classes for all its styles. It supports dark mode out of the box through Tailwind's `dark:` variant prefix:
+
+- `border-zinc-950/20` and `dark:border-white/20` adapt border colors to the active color scheme.
+- `text-zinc-950/80` and `dark:text-white/80` adjust text opacity for light and dark backgrounds.
+- `rounded-xl` and `overflow-hidden` give the container its pill-like shape.
+
+No additional CSS file is required.
+
+<Tip>
+  You can extend the Counter by adding a **Reset** button that calls `setCount(0)`, or enforce boundaries by clamping the value:
+
+  ```jsx
+  const increment = () => setCount((c) => Math.min(c + 1, max))
+  const decrement = () => setCount((c) => Math.max(c - 1, min))
+  ```
+
+  Pass `min` and `max` as props to make the limits configurable from the call site.
+</Tip>

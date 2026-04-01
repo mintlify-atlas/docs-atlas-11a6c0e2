@@ -1,0 +1,31 @@
+{
+  "projectType": "general",
+  "projectName": "Mintlify Test",
+  "projectDescription": "A minimal Mintlify documentation demo showcasing interactive MDX components, including a live React counter.",
+  "theme": "willow",
+  "primaryColor": "#6366f1",
+  "lightColor": null,
+  "darkColor": null,
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get Started",
+        "pages": ["introduction", "quickstart"]
+      },
+      {
+        "group": "Components",
+        "pages": ["components/counter", "components/overview"]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Interactive MDX components with live React rendering",
+    "Counter component with increment and decrement controls",
+    "Tailwind CSS styled UI elements",
+    "Dark mode support"
+  ],
+  "publicApiSurface": [
+    "Counter component (increment/decrement state)",
+    "main.mdx page"
+  ]
+}

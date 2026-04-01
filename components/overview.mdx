@@ -1,0 +1,46 @@
+---
+title: "Component overview"
+description: "A guide to the interactive React components available in this Mintlify Test demo."
+---
+
+Mintlify MDX pages can contain fully interactive React components defined inline — no separate file or import needed. You write the component directly in your `.mdx` file, and Mintlify compiles and renders it alongside your prose. This demo ships with one such component.
+
+## Available components
+
+<CardGroup cols={2}>
+  <Card title="Counter" icon="calculator" href="/components/counter">
+    An increment/decrement counter built with `useState`. Demonstrates inline component definition and Tailwind dark-mode styling.
+  </Card>
+</CardGroup>
+
+## Writing your own components
+
+To add an interactive component to any MDX page, export a function component at the top of the file (after the frontmatter) and then use it like any JSX element in the body. The Counter is the canonical example:
+
+```jsx
+export const Counter = () => {
+  const [count, setCount] = useState(0)
+
+  const increment = () => setCount(count + 1)
+  const decrement = () => setCount(count - 1)
+
+  return (
+    <div className="flex items-center justify-center">
+      {/* ... */}
+    </div>
+  )
+}
+
+// Later in the same file:
+<Counter />
+```
+
+The general pattern is the same for any component you want to build:
+
+1. Declare state and handlers inside the function body.
+2. Return JSX that reads from state and calls handlers on user interaction.
+3. Place `<YourComponent />` anywhere in the MDX body where you want it to appear.
+
+<Note>
+  Inline MDX components rely on React hooks (`useState`, `useEffect`, etc.) being available in scope. Mintlify provides these automatically — you do not need to import React or individual hooks at the top of your file. Call `useState`, `useEffect`, and other hooks directly in your component body.
+</Note>
